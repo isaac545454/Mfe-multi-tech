@@ -1,0 +1,20 @@
+{
+  "name": "mfe-platform",
+  "private": true,
+  "scripts": {
+    "install:all": "cd mfe-shell && npm install && cd ../mfe-vue && npm install && cd ../mfe-react && npm install && cd ../mfe-angular && npm install && cd ../mfe-solid && npm install",
+    "build:remotes": "cd mfe-vue && npm run build && cd ../mfe-react && npm run build && cd ../mfe-angular && npm run build && cd ../mfe-solid && npm run build",
+    "dev:vue": "cd mfe-vue && npm run start",
+    "dev:react": "cd mfe-react && npm run start",
+    "dev:angular": "cd mfe-angular && npm run start",
+    "dev:solid": "cd mfe-solid && npm run start",
+    "dev:shell": "cd mfe-shell && npm run dev",
+    "kill-ports": "node scripts/kill-dev-ports.mjs",
+    "verify-remotes": "node scripts/verify-remotes.mjs",
+    "wait-for-remotes": "node scripts/wait-for-remotes.mjs",
+    "dev": "npm run kill-ports && npm run build:remotes && concurrently -k -n vue,react,angular,solid,shell -c green,blue,red,magenta,cyan \"npm run dev:vue\" \"npm run dev:react\" \"npm run dev:angular\" \"npm run dev:solid\" \"npm run wait-for-remotes && npm run dev:shell\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
